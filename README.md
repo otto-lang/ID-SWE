@@ -1,4 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/36122862/README.1.md)
 # Idaho Gridded SWE Monitor (ID-SWE)
 
 **[View the interactive snow monitor](https://otto-lang.github.io/ID-SWE/)**
