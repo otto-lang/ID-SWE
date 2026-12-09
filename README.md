@@ -43,7 +43,7 @@ Each product is compared against its own historical SWE climatology for the same
 **Percent of median = 100 × current SWE / historical median SWE**
 
 - **Gridded maps:** SWE at each grid cell relative to its historical daily median.
-- **Subbasin maps:** Current area-weighted basin SWE relative to the historical median of basin SWE.
+- **Subbasin maps:** Current basin SWE volume relative to the historical median volume of basin SWE for the given date.
 - **Statewide SWE:** Aggregate SWE across the included basins relative to the corresponding historical median. The domain includes some areas outside Idaho and excludes certain catchments.
 
 Values below 100% indicate below-median SWE; values above 100% indicate above-median SWE. Grey or transparent areas indicate unavailable or masked estimates. Ratios can be very large when historical SWE is small, particularly early or late in the snow season.
@@ -67,6 +67,7 @@ UA-SWE, SNODAS and NWM target the previous day; ERA5-Land and NLDAS-2 target fiv
 
 ## About
 
-Developed by Otto Lang. This is an independent research visualization intended to support snow monitoring and water resource applications. It is not an official NRCS snow survey product or streamflow forecast.
+Developed by Dr. Otto Lang, PostDoc at Boise State University. This is an independent research visualization intended to support snow monitoring and water resource applications. It is not an official NRCS snow survey product or streamflow forecast.
 
 Questions or feedback: [GitHub Issues](https://github.com/otto-lang/ID-SWE/issues).
+ottolang@boisestate.edu
