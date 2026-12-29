@@ -32,6 +32,34 @@ img{width:100%;height:auto;display:block;background:#fff}
 [hidden]{display:none!important}
 @media(max-width:700px){main{padding-top:18px}nav a{padding:10px 8px}}
 </style>
+
+<style id="swe-tabs-style">
+header {
+    padding-bottom: 0;
+}
+.swe-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+.swe-tabs a {
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--mut);
+    border-bottom: 3px solid transparent;
+}
+.swe-tabs a:hover {
+    color: var(--fg);
+    background: var(--hover);
+}
+.swe-tabs a[aria-current="page"] {
+    font-weight: 650;
+    color: var(--fg);
+    background: var(--hover);
+    border-bottom-color: #4897c3;
+}
+</style>
 </head>
 <body>
 <header>
@@ -39,11 +67,13 @@ img{width:100%;height:auto;display:block;background:#fff}
     <h1>Idaho Gridded SWE Monitor</h1>
     <button id="theme" type="button">Light theme</button>
   </div>
-  <p>Snow water equivalent · Idaho watersheds</p>
-  <nav aria-label="Snow monitor pages">
-    <a href="./index.html">Idaho SWE</a>
-    <a href="./henrys-fork.html" aria-current="page">Henry's Fork iSnobal</a>
-  </nav>
+  <p>Modeled snow water equivalent</p>
+  
+<nav class="swe-tabs" aria-label="Snow monitor pages">
+  <a href="./index.html" >Idaho SWE</a>
+  <a href="./henrys-fork.html" aria-current="page">Henry's Fork iSnobal</a>
+</nav>
+
 </header>
 <main>
   <h2>Upper Henry's Fork · Island Park Reservoir</h2>
