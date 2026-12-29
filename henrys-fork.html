@@ -60,6 +60,42 @@ header {
     border-bottom-color: #4897c3;
 }
 </style>
+
+<style id="unified-header">
+header {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px clamp(16px, 3vw, 36px) 0;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+header .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+}
+
+header p {
+    margin: 8px 0 14px;
+}
+
+header .swe-tabs {
+    margin-top: 14px;
+    gap: 8px;
+}
+</style>
 </head>
 <body>
 <header>
