@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry's Fork iSnobal | Idaho Gridded SWE Monitor</title>
+<style>
+:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--line:#1f2937;--panel:#111827;--hover:#1e293b;color-scheme:dark}
+:root[data-theme="light"]{--bg:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--panel:#f8fafc;--hover:#e2e8f0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:20px clamp(16px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em}
+header p{color:var(--mut);margin:8px 0 14px}
+#theme{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg);cursor:pointer}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{padding:10px 14px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent}
+nav a:hover{color:var(--fg);background:var(--hover)}
+nav a[aria-current="page"]{font-weight:650;color:var(--fg);border-color:#4897c3}
+main{max-width:1750px;margin:0 auto;padding:24px clamp(16px,3vw,36px)}
+h2{margin:0 0 4px;font-size:clamp(22px,3vw,30px)}
+.subtitle{margin:0;color:var(--mut)}
+.status-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+#status{color:var(--mut);margin:0}
+a{color:var(--fg)}
+#csv{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+figure a{display:block}
+img{width:100%;height:auto;display:block;background:#fff}
+.note{font-size:13px;color:var(--mut);line-height:1.5}
+[hidden]{display:none!important}
+@media(max-width:700px){main{padding-top:18px}nav a{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="heading">
+    <h1>Idaho Gridded SWE Monitor</h1>
+    <button id="theme" type="button">Light theme</button>
+  </div>
+  <p>Snow water equivalent · Idaho watersheds</p>
+  <nav aria-label="Snow monitor pages">
+    <a href="./index.html">Idaho SWE</a>
+    <a href="./henrys-fork.html" aria-current="page">Henry's Fork iSnobal</a>
+  </nav>
+</header>
+<main>
+  <h2>Upper Henry's Fork · Island Park Reservoir</h2>
+  <p class="subtitle">100 m iSnobal simulation · Water year 2027</p>
+  <div class="status-row">
+    <p id="status" role="status">Loading latest modeled snowpack…</p>
+    <a id="csv" href="./henrys-fork/swe.csv" download hidden>Download daily SWE (CSV)</a>
+  </div>
+  <figure id="figure" hidden>
+    <a id="full-image" href="./henrys-fork/swe.png" target="_blank" rel="noopener">
+      <img id="plot" alt="Henry's Fork snow water equivalent volume by elevation band and spatial map of SWE on the latest simulated day.">
+    </a>
+  </figure>
+  <p class="note">Daily end-of-day modeled SWE. Snow volume is expressed in thousand acre-feet (KAF); the map shows SWE in millimeters. Missing model pixels are excluded, so partial coverage can underestimate total volume. This is an independent research visualization, not an official water-supply forecast.</p>
+</main>
+<script>
+const themeButton = document.getElementById("theme");
+function setTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === "light" ? "Dark theme" : "Light theme";
+  try { localStorage.setItem("id-swe-theme", theme); } catch (_) {}
+}
+let theme = "dark";
+try { theme = localStorage.getItem("id-swe-theme") || "dark"; } catch (_) {}
+setTheme(theme);
+themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+
+const status = document.getElementById("status");
+async function loadLatest(){
+  try {
+    const response = await fetch("./henrys-fork/latest.json?t=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) throw new Error("No published metadata");
+    const data = await response.json();
+    if (typeof data.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) throw new Error("Invalid date");
+    const version = encodeURIComponent(String(data.version || data.date));
+    const imageUrl = "./henrys-fork/swe.png?v=" + version;
+    const img = document.getElementById("plot");
+    img.onload = () => {
+      document.getElementById("figure").hidden = false;
+      document.getElementById("csv").hidden = false;
+      const coverage = Number.isFinite(data.valid_pct) ? " · " + data.valid_pct.toFixed(1) + "% valid pixels" : "";
+      status.textContent = "Latest modeled day: " + data.date + " (UTC)" + coverage;
+    };
+    img.onerror = () => { status.textContent = "The latest plot could not be loaded."; };
+    document.getElementById("full-image").href = imageUrl;
+    document.getElementById("csv").href = "./henrys-fork/swe.csv?v=" + version;
+    img.src = imageUrl;
+  } catch (_) {
+    status.textContent = "Henry's Fork outputs have not been published yet. Check back after the next model run.";
+  }
+}
+loadLatest();
+</script>
+</body>
+</html>
