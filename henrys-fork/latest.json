@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-29",
-  "total_kaf": 113.541,
+  "date": "2026-12-30",
+  "total_kaf": 128.549,
   "valid_pct": 100.0,
   "image": "henrys-fork/swe.png",
   "csv": "henrys-fork/swe.csv",
-  "version": "7925d218500f0a49"
+  "version": "e6f5ad86575efff2"
 }
